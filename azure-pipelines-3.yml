@@ -20,7 +20,7 @@ steps:
     extraProperties: 'sonar.projectKey=Myproject'
 - task: JavaToolInstaller@1
   inputs:
-    versionSpec: '11'
+    versionSpec: '21'
     jdkArchitectureOption: 'x64'
     jdkSourceOption: 'PreInstalled'
 - task: Maven@4
