@@ -40,7 +40,7 @@ steps:
     TomcatUrl: 'http://20.106.192.44:8080/'
     Username: 'tomcat'
     Password: 'admin@123'
-    Warfile: 'target/myweb-8.8.6.war'
+    Warfile: 'target/myweb.war'
     Context: '/myapp'
     ServerVersion: '7OrAbove'
 
