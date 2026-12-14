@@ -18,19 +18,13 @@ steps:
     SonarQube: 'sonarqube'
     scannerMode: 'other'
     extraProperties: 'sonar.projectKey=Myproject'
-- task: JavaToolInstaller@1
-  inputs:
-    versionSpec: '21'
-    jdkArchitectureOption: 'x64'
-    jdkSourceOption: 'LocalDirectory'
-    jdkFile: '/usr/lib/jvm/java-21-openjdk-amd64'
-    jdkDestinationDirectory: 'java-21-openjdk-amd64'
-    cleanDestinationDirectory: true
+
 - task: Maven@4
   inputs:
     mavenPomFile: 'pom.xml'
     publishJUnitResults: true
     testResultsFiles: '**/surefire-reports/TEST-*.xml'
+    codeCoverageToolOption: 'JaCoCo'
     javaHomeOption: 'JDKVersion'
     mavenVersionOption: 'Default'
     mavenAuthenticateFeed: false
