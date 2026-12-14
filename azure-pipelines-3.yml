@@ -22,7 +22,10 @@ steps:
   inputs:
     versionSpec: '21'
     jdkArchitectureOption: 'x64'
-    jdkSourceOption: 'PreInstalled'
+    jdkSourceOption: 'LocalDirectory'
+    jdkFile: '/usr/lib/jvm/java-21-openjdk-amd64'
+    jdkDestinationDirectory: 'java-21-openjdk-amd64'
+    cleanDestinationDirectory: true
 - task: Maven@4
   inputs:
     mavenPomFile: 'pom.xml'
