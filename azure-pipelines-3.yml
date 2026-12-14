@@ -6,13 +6,23 @@
 trigger:
 - master
 
+
 pool:
   name: java-pool
 
 steps:
 - script: echo Hello, world!
   displayName: 'Run a one-line script'
-
+- task: SonarQubePrepare@9
+  inputs:
+    SonarQube: 'sonarqube'
+    scannerMode: 'other'
+    extraProperties: 'sonar.projectKey=Myproject'
+- task: JavaToolInstaller@1
+  inputs:
+    versionSpec: '11'
+    jdkArchitectureOption: 'x64'
+    jdkSourceOption: 'PreInstalled'
 - task: Maven@4
   inputs:
     mavenPomFile: 'pom.xml'
@@ -22,5 +32,19 @@ steps:
     mavenVersionOption: 'Default'
     mavenAuthenticateFeed: false
     effectivePomSkip: false
-    sonarQubeRunAnalysis: false
+    sonarQubeRunAnalysis: true
+    sqMavenPluginVersionChoice: 'latest'
+- task: SonarQubePublish@9
+  inputs:
+    pollingTimeoutSec: '300'
+
+- task: TomcatDeployment@1
+  inputs:
+    TomcatUrl: 'http://20.106.192.44:8080/'
+    Username: 'tomcat'
+    Password: 'admin@123'
+    Warfile: 'target/myweb-8.8.6.war'
+    Context: '/myapp'
+    ServerVersion: '7OrAbove'
+
 
