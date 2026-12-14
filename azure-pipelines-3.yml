@@ -4,10 +4,10 @@
 # https://aka.ms/yaml
 
 trigger:
-- main
+- master
 
 pool:
-  name: mynew-pool
+  name: java-pool
 
 steps:
 - script: echo Hello, world!
@@ -24,6 +24,3 @@ steps:
     effectivePomSkip: false
     sonarQubeRunAnalysis: false
 
-- task: CmdLine@2
-  inputs:
-    script: 'docker build -t myimage .'
